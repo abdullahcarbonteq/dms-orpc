@@ -1,22 +1,22 @@
-import { NewUserSchema } from "@contract/schemas/user"
+import { NewUserSchema } from "@domain/user/user.entity"
 import config from "@infra/config"
 import { betterAuth } from "better-auth"
 import { drizzleAdapter } from "better-auth/adapters/drizzle"
 import { APIError, createAuthMiddleware } from "better-auth/api"
 import { openAPI } from "better-auth/plugins"
-import { z } from "zod/v4"
+import { Schema as S } from "effect"
 import { CORS_TRUSTED_ORIGINS } from "@/constants"
 import type { AppDatabase } from "../db/conn"
 
 const beforeHooks = createAuthMiddleware(async (ctx) => {
   if (ctx.path === "/sign-up/email") {
-    const validationResult = NewUserSchema.safeParse(ctx.body)
-
-    if (!validationResult.success) {
+    try {
+      S.decodeUnknownSync(NewUserSchema)(ctx.body)
+    } catch (error) {
       throw new APIError("UNPROCESSABLE_ENTITY", {
         code: "INPUT_VALIDATION_FAILED",
         message: "Input validation failed",
-        data: z.flattenError(validationResult.error),
+        data: error,
       })
     }
   }
@@ -46,13 +46,24 @@ export const createBetterAuthInstance = <T extends Record<string, any>>(
     appName: config.app.APP_NAME,
     trustedOrigins: CORS_TRUSTED_ORIGINS,
     plugins: [openAPI({ disableDefaultReference: true })],
+    
+    user: {
+      additionalFields: {
+        role: {
+          type: "string",
+          required: true,
+          defaultValue: "user",
+        },
+      },
+    },
     // https://www.better-auth.com/docs/guides/optimizing-for-performance#cookie-cache
 
     // TODO: add redis for shared session cache storage
     // secondaryStorage: redisThing,
 
     session: {
-      cookieCache: { enabled: true, maxAge: 60 * 5 }, // check session in database every 5 minutes
+      //      cookieCache: { enabled: true, maxAge: 60 * 5 }, // check session in database every 5 minutes
+      cookieCache: { enabled: false }, // disable cache to force fresh data from DB
       expiresIn: 60 * 60 * 24 * 7, // 7 days
       updateAge: 60 * 60 * 24, // update session every day
     },

@@ -8,6 +8,12 @@ export const UserSchema = defineEntityStruct("UserId", {
   email: S.String.pipe(S.minLength(1), S.brand("Email")),
   emailVerified: S.Boolean,
   image: Opt(S.String),
+  role: S.Union(S.Literal("admin"), S.Literal("user")).pipe(
+    S.annotations({
+      description: "Role-based access control role for the user",
+      identifier: "UserRole",
+    }),
+  ),
 })
 export const UserIdSchema = UserSchema.id
 
@@ -15,7 +21,7 @@ export type UserType = S.Schema.Type<typeof UserSchema>
 export type UserEncoded = S.Schema.Encoded<typeof UserSchema>
 
 export const NewUserSchema = UserSchema.pipe(
-  S.pick("email", "name"),
+  S.pick("email", "name", "role"),
   S.extend(
     S.Struct({
       password: S.String.pipe(S.minLength(6)),
@@ -34,6 +40,7 @@ export class UserEntity extends BaseEntity implements UserType {
   readonly email: UserType["email"]
   readonly emailVerified: boolean
   readonly image: UserType["image"]
+  readonly role: UserType["role"]
 
   private constructor(data: UserType) {
     super(data)
@@ -42,6 +49,7 @@ export class UserEntity extends BaseEntity implements UserType {
     this.email = data.email
     this.emailVerified = data.emailVerified
     this.image = data.image
+    this.role = data.role
   }
 
   static from(data: UserType): UserEntity {

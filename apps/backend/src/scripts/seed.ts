@@ -179,6 +179,7 @@ async function seedDatabase() {
           email: SEED_USER.email,
           emailVerified: true,
           image: null,
+          role: "user",
         })
         .returning({ id: user.id })
 

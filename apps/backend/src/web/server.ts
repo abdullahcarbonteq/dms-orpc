@@ -13,6 +13,7 @@ import config from "@/infra/config"
 import { addOpenApiDocs } from "./utils/openapidocs.handler"
 import { wireDi } from "@/infra/di"
 import { CORS_TRUSTED_ORIGINS } from "@/constants"
+ 
 
 wireDi()
 
@@ -32,6 +33,8 @@ await addOpenApiDocs(app, container)
 initAuthRouter(app, container)
 addRpcHandler(app, container)
 await addOpenApiHandler(app, container)
+
+// TODO: Add direct ORPC handler for upload routes once we solve the body consumption issue
 
 if (config.app.NODE_ENV === "development") {
   showRoutes(app, { verbose: true })

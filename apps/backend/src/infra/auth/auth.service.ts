@@ -28,9 +28,19 @@ export class AuthService {
       return Result.Err(new UnauthorizedError("User not authenticated"))
     }
 
+    // Debug: log the session.user object to see what fields are available
+    console.log("Session user object:", JSON.stringify(session.user, null, 2))
+
+    const role = ("role" in session.user && typeof (session.user as Record<string, unknown>)["role"] === "string")
+      ? ((session.user as Record<string, string>)["role"] as "admin" | "user")
+      : "user"
+
+    console.log("Extracted role:", role)
+
     const user = UserEntity.fromEncoded({
       ...session.user,
       image: session.user.image || null,
+      role,
     })
 
     return user

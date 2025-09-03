@@ -1,8 +1,16 @@
 import { Schema as S } from "effect"
 
+const PositiveNumber = S.Number.pipe(S.positive())
+const PositiveNumberFromString = S.NumberFromString.pipe(S.positive())
+
 export const PaginationParamsSchema = S.Struct({
-  page: S.optional(S.Number.pipe(S.positive())),
-  limit: S.optional(S.Number.pipe(S.positive(), S.lessThanOrEqualTo(100))),
+  page: S.optional(S.Union(PositiveNumber, PositiveNumberFromString)),
+  limit: S.optional(
+    S.Union(
+      PositiveNumber.pipe(S.lessThanOrEqualTo(100)),
+      PositiveNumberFromString.pipe(S.lessThanOrEqualTo(100)),
+    ),
+  ),
   sortBy: S.optional(S.String),
   sortOrder: S.optional(S.Union(S.Literal("asc"), S.Literal("desc"))),
 })

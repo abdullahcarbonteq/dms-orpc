@@ -4,3 +4,8 @@ export * from "./utils/base.errors"
 export { FpUtils as ResultUtils } from "./utils/fp-utils"
 export * from "./utils/refined-types"
 export * from "./utils/schema-utils"
+
+// Export domain entities
+export * from "./document"
+export * from "./invite"
+export * from "./user"

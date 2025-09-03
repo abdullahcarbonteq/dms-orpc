@@ -63,6 +63,7 @@ export const addOpenApiDocs = async (
       return [uri, specs]
     }),
   )
+  authSpecs.servers = [{ url: "/auth" }]
 
   const contractSpecs = await generator.generate(router, {
     info: {
@@ -85,7 +86,7 @@ export const addOpenApiDocs = async (
   // }
 
   return app
-    .get("/spec/better-auth.json", docsBasicAuth, (c) => c.json(authSpecs))
-    .get("/spec/contract.json", docsBasicAuth, (c) => c.json(contractSpecs))
+    .get("/spec/better-auth.json", docsBasicAuth, (c) => c.json(authSpecs, 200, {"Cache-Control": "no-store"}))
+    .get("/spec/contract.json", docsBasicAuth, (c) => c.json(contractSpecs, 200, {"Cache-Control": "no-store"}))
     .get("/docs", docsBasicAuth, serveStatic({ path: "static/scalar.html" }))
 }

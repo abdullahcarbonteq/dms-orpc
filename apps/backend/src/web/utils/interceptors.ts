@@ -9,13 +9,11 @@ export const validationErrMap = (err: unknown) => {
 
   if (!(err instanceof ORPCError)) {
     // TODO: handle non-ORPC errors
-    console.error(err)
     throw err
   }
 
   if (!(err.cause instanceof ValidationError)) {
     // TODO: handle non-validation errors
-    console.error(err)
     throw err
   }
 

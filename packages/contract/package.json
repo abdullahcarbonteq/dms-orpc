@@ -23,11 +23,7 @@
       "require": "./src/contracts/index.ts",
       "types": "./src/contracts/index.ts"
     },
-    "./schemas": {
-      "import": "./src/schemas/index.ts",
-      "require": "./src/schemas/index.ts",
-      "types": "./src/schemas/index.ts"
-    }
+
   },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",

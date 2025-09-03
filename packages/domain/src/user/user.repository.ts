@@ -1,5 +1,6 @@
 import type { Result } from "@carbonteq/fp"
 import type { RepoResult } from "@domain/utils"
+import type { PaginationParams, Paginated } from "@domain/utils/pagination.utils"
 import type { UserEntity, UserType } from "./user.entity"
 import type { UserNotFoundError } from "./user.errors"
 
@@ -8,6 +9,7 @@ export interface UserUpdateData {
   email?: UserType["email"]
   emailVerified?: boolean
   image?: UserType["image"]
+  role?: UserType["role"]
 }
 
 export abstract class UserRepository {
@@ -25,4 +27,11 @@ export abstract class UserRepository {
   abstract delete(id: UserType["id"]): Promise<Result<void, UserNotFoundError>>
   abstract exists(id: UserType["id"]): Promise<boolean>
   abstract existsByEmail(email: UserType["email"]): Promise<boolean>
+
+  abstract findWithFilters(
+    filters: { search?: string; role?: UserType["role"] },
+    pagination: PaginationParams,
+  ): Promise<RepoResult<Paginated<UserEntity>>>
+
+  abstract countByRole(role: UserType["role"]): Promise<number>
 }

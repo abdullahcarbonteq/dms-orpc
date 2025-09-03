@@ -15,6 +15,20 @@
       "when": 1752064717030,
       "tag": "0001_items_repo_columns",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1756724733998,
+      "tag": "0002_add-documents",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1756799325789,
+      "tag": "0003_add-user-role",
+      "breakpoints": true
     }
   ]
 }

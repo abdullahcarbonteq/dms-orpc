@@ -31,7 +31,7 @@ export const addOpenApiHandler = async (
 
     const openApiRes = await openApiHandler.handle(c.req.raw, {
       prefix: "/api",
-      context: { auth: authCtx },
+      context: { auth: authCtx, rawRequest: c.req.raw },
     })
 
     if (openApiRes.matched) {
